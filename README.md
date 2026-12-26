@@ -38,3 +38,16 @@ Exit 0 for no errors, 1 for errors and 2 for invalid input. Add `--fail-review` 
 - Literal braces, custom delimiters and framework-specific syntax may require manual review. The checker never evaluates interpolation expressions or renders HTML.
 
 Please include a small invented source and target, plus the expected finding, when reporting a missed pattern.
+
+<!-- portable -->
+
+## Carry a single HTML file
+
+Open the demo in [English](https://anlan666.github.io/locale-stencil/?lang=en) or [简体中文](https://anlan666.github.io/locale-stencil/?lang=zh). Switch languages from the header. With Node.js 20+ you can also turn a reviewed checkout into one self-contained file. Keep it on a USB drive or use it on a machine without internet access.
+
+```sh
+node scripts/standalone.js > locale-stencil.html
+node --test
+```
+
+Open `locale-stencil.html` in a modern desktop browser. Each script, the stylesheet, the icon and the MIT license are included. The builder reads the checked-in files only. It has no access to a browser session. Documentation links still need a network connection.

@@ -6,10 +6,10 @@ const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
-const metric = (title, value) => `<div><small>${esc(title)}</small><b>${esc(value)}</b></div>`
+const metric = (title, value) => `<div><small>${esc(say(title))}</small><b>${esc(value)}</b></div>`
 function notice(message = '', bad = false) {
   const banner = $('#notice')
-  banner.textContent = message
+  banner.textContent = say(message)
   banner.classList.toggle('bad', bad)
 }
 function save(name, data, mime = 'application/json') {
@@ -82,20 +82,21 @@ function update() {
   }
   try {
     r = L.compare(a, b, { same: $('#same').checked, strict: $('#strict').checked })
-    $('#metrics').innerHTML = [
-      ['Errors', r.errors],
-      ['Review', r.reviews],
-      ['Missing paths', r.issues.filter((x) => x.code === 'missing').length],
-      ['Comparable strings', r.strings],
-    ]
-      .map((x) => metric(...x))
-      .join('')
+    summaryLabels()
     $('#work').hidden = false
     notice()
     render()
   } catch (e) {
     notice(e.message, true)
   }
+}
+
+function describe(issue) {
+  const { code, detail } = issue
+  if (code === 'arguments')
+    return say(detail, detail.replace(/^lost /, '缺少 ').replace(/(^| · )added /, '$1新增 '))
+  if (code === 'branch') return say(detail, detail.replace(/^Missing /, '缺少 '))
+  return say(detail)
 }
 function show(item) {
   current = item
@@ -104,8 +105,10 @@ function show(item) {
     translated = path ? L.lookup(b, path) : undefined
   const editable =
     typeof original === 'string' && (typeof translated === 'string' || translated === undefined)
-  $('#path').textContent = path || 'No findings in view'
-  $('#reason').textContent = item?.detail || 'Check your filter or save the translation.'
+  $('#path').textContent = path || say('No findings in view')
+  $('#reason').textContent = item
+    ? describe(item)
+    : say('Check your filter or save the translation.')
   $('#original').textContent =
     typeof original === 'string' ? original : (JSON.stringify(original, null, 2) ?? '—')
   $('#translation').value =
@@ -113,7 +116,7 @@ function show(item) {
   $('#translation').disabled = $('#fix').disabled = !editable
   $('#undo').disabled = !historyEdits.length
 }
-function render() {
+function render(selected = 0) {
   const q = $('#find').value.trim().toLowerCase()
   const list = r.issues.filter((x) =>
     [x.path, x.code, x.detail].join(' ').toLowerCase().includes(q),
@@ -124,16 +127,16 @@ function render() {
       .slice(0, limit)
       .map(
         (x, i) =>
-          `<button aria-pressed="${i === 0}" data-index="${i}"><span class="pill ${x.level}">${x.code}</span><code>${esc(x.path)}</code><small>${esc(x.detail)}</small></button>`,
+          `<button aria-pressed="${i === selected}" data-index="${i}"><span class="pill ${x.level}">${say(x.code)}</span><code>${esc(x.path)}</code><small>${esc(describe(x))}</small></button>`,
       )
-      .join('') || 'No findings match.'
+      .join('') || say('No findings match.')
   $('#issues').onclick = (e) => {
     const btn = e.target.closest('button')
     if (!btn) return
     $$('#issues button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)))
     show(list[Number(btn.dataset.index)])
   }
-  show(list[0])
+  show(list[selected])
 }
 function loadText(value) {
   const obj = JSON.parse(value)
@@ -174,7 +177,7 @@ for (const [id, button, zone] of [
     const obj = loadText(await readText(file, 8))
     if (demo) {
       a = b = null
-      $('#an').textContent = $('#bn').textContent = 'Waiting for file'
+      $('#an').textContent = $('#bn').textContent = say('Waiting for file')
     }
     demo = false
     historyEdits = []
@@ -194,8 +197,8 @@ $('#check').onclick = () => {
     b = target
     demo = false
     historyEdits = []
-    $('#an').textContent = 'Source · editor'
-    $('#bn').textContent = 'Target · editor'
+    $('#an').textContent = say('Source · editor')
+    $('#bn').textContent = say('Target · editor')
     $('#raw').open = false
     sync()
   } catch (e) {
@@ -223,9 +226,33 @@ $('#sample').onclick = () => {
   b = L.example.target
   demo = true
   historyEdits = []
-  $('#an').textContent = 'en.json · example'
-  $('#bn').textContent = 'zh.json · example'
+  $('#an').textContent = say('en.json · example')
+  $('#bn').textContent = say('zh.json · example')
   $('#strict').checked = $('#same').checked = false
   sync()
 }
 $('#sample').click()
+
+function summaryLabels() {
+  $('#metrics').innerHTML = [
+    ['Errors', r.errors],
+    ['Review', r.reviews],
+    ['Missing paths', r.issues.filter((x) => x.code === 'missing').length],
+    ['Comparable strings', r.strings],
+  ]
+    .map((x) => metric(...x))
+    .join('')
+}
+
+LocaleUI.onChange(() => {
+  if (demo) {
+    $('#an').textContent = say('en.json · example')
+    $('#bn').textContent = say('zh.json · example')
+  }
+  if (!r || $('#work').hidden) return
+  const draft = $('#translation').value
+  const selected = Number($('#issues button[aria-pressed="true"]')?.dataset.index || 0)
+  summaryLabels()
+  render(selected)
+  $('#translation').value = draft
+})
