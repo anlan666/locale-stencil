@@ -1,0 +1,16 @@
+{
+  "profile": {
+    "welcome": "Hello {{user.name}}",
+    "invite": "Invite {email}",
+    "save": "Save"
+  },
+  "inbox": {
+    "count": "{n, plural, one {# message} other {# messages}}",
+    "progress": "%1$d of %2$d",
+    "unread": "Unread"
+  },
+  "actions": {
+    "confirm": "Continue",
+    "back": "Back"
+  }
+}

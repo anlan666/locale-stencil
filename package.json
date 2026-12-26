@@ -1,0 +1,27 @@
+{
+  "name": "@anlan666/locale-stencil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catch missing translations and changed placeholders in JSON locales. Check braces, printf and plural branches in a browser or CI.",
+  "license": "MIT",
+  "main": "docs/core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:anlan666/locale-stencil",
+  "keywords": [
+    "i18n",
+    "l10n",
+    "localization",
+    "internationalization",
+    "json",
+    "translation",
+    "developer-tools"
+  ],
+  "bin": {
+    "locale-stencil": "cli.js"
+  }
+}

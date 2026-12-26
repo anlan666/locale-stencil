@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data:; media-src blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Locale Stencil · Protect your placeholders</title>
+    <meta
+      name="description"
+      content="Catch missing translations and changed placeholders in JSON locales. Check braces, printf and plural branches in a browser or CI."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="7" fill="#03786b" />
+          <path d="M5 6h11v4H5zM9 10h3v14H9zM15 24l5-13h3l5 13h-4l-3-9-3 9z" fill="#fff" /></svg
+        ><strong>Locale Stencil</strong>
+      </div>
+      <nav class="row">
+        <span class="muted">Local processing · No uploads</span>
+        <a
+          class="btn"
+          href="https://github.com/anlan666/locale-stencil/blob/main/README.zh-CN.md"
+          target="_blank"
+          rel="noopener"
+          >中文指南</a
+        >
+        <a
+          class="btn"
+          href="https://github.com/anlan666/locale-stencil"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to process files in this tab.</noscript>
+      <div class="bar intro">
+        <div>
+          <h1>Find what got lost in translation.</h1>
+          <p>
+            Compare JSON locales, fix one message at a time and save a corrected copy. Key paths use
+            JSON Pointer.
+          </p>
+        </div>
+        <button id="sample">Example</button>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <div class="stack">
+        <div class="two">
+          <section class="panel bar load" id="a">
+            <div>
+              <span class="overline">Source</span>
+              <h2 id="an">en.json · example</h2>
+            </div>
+            <button id="openA">Load source</button>
+          </section>
+          <section class="panel bar load" id="b">
+            <div>
+              <span class="overline">Translation</span>
+              <h2 id="bn">zh.json · example</h2>
+            </div>
+            <button id="openB">Load target</button>
+          </section>
+        </div>
+        <details class="panel" id="raw">
+          <summary>Paste or inspect JSON</summary>
+          <div class="two">
+            <textarea aria-label="Source JSON" rows="9" id="ta" spellcheck="false"></textarea>
+            <textarea aria-label="Target JSON" rows="9" id="tb" spellcheck="false"></textarea>
+          </div>
+          <button id="check">Apply both</button>
+        </details>
+        <div class="bar">
+          <div class="row">
+            <label><input id="same" type="checkbox" /> Flag identical text</label
+            ><label><input id="strict" type="checkbox" /> Require all source plural branches</label>
+          </div>
+          <small>Named plural categories can differ between languages.</small>
+        </div>
+        <div id="work" class="stack">
+          <section id="metrics" class="metrics"></section>
+          <div class="grid bench">
+            <section class="panel stack">
+              <div class="bar">
+                <h2>Findings</h2>
+                <input
+                  type="search"
+                  aria-label="Filter findings"
+                  id="find"
+                  placeholder="Key, code or argument"
+                />
+              </div>
+              <div id="issues"></div>
+              <button id="more">Load more</button>
+            </section>
+            <aside class="stack panel">
+              <h2 id="path"></h2>
+              <p id="reason"></p>
+              <div>
+                <span class="overline">Source</span>
+                <pre id="original"></pre>
+              </div>
+              <label for="translation" class="overline">Translation</label>
+              <textarea id="translation" rows="4"></textarea>
+              <div class="row">
+                <button class="primary" id="fix">Apply edit</button
+                ><button id="undo">Undo edit</button>
+              </div>
+              <small id="note"
+                >Only missing or existing text values can be edited here. Use the JSON panel for
+                structural changes.</small
+              >
+            </aside>
+          </div>
+          <div class="bar">
+            <small>Downloads may contain the original locale text. Review before sharing.</small>
+            <div class="row">
+              <button id="report">Report</button><button id="patch">Missing keys</button
+              ><button class="primary" id="export">Save translation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>Locale Stencil · MIT · No telemetry</span>
+      <div class="row">
+        <a href="https://github.com/anlan666/locale-stencil#readme" target="_blank" rel="noopener"
+          >Documentation</a
+        ><a href="https://github.com/anlan666/locale-stencil/issues" target="_blank" rel="noopener"
+          >Report an issue</a
+        >
+      </div>
+    </footer>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

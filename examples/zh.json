@@ -1,0 +1,16 @@
+{
+  "profile": {
+    "welcome": "你好 {{name}}",
+    "invite": "邀请 {email}",
+    "save": "保存"
+  },
+  "inbox": {
+    "count": "{n, plural, other {# 条消息}}",
+    "progress": "进度 %1$d",
+    "unread": ""
+  },
+  "actions": {
+    "confirm": "继续",
+    "cancel": "取消"
+  }
+}
