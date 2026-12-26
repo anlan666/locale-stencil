@@ -28,3 +28,9 @@ node --test
 node scripts/standalone.js > locale-stencil.html
 node --test
 ```
+
+<!-- related -->
+
+## 相关工具
+
+[用 Rowpair 按键核对两份 CSV 翻译表](https://github.com/anlan666/rowpair) · [浏览全部十款工具](https://anlan666.github.io/anlan3422/?lang=zh)
